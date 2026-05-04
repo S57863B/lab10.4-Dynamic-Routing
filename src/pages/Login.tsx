@@ -7,11 +7,11 @@ export const Login = () => {
 
   const handleLogin = () => {
     login();
-    navigate('/admin'); // Redirect to admin after logging in
+    navigate('/admin'); 
   };
 
   return (
-    <div>
+    <div className="container">
       <h1>Log In</h1>
       <p>Log in to access the admin dashboard.</p>
       <button onClick={handleLogin}>Log In Now</button>

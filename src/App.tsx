@@ -11,7 +11,11 @@ import { BlogPost } from './pages/BlogPost';
 import { Login } from './pages/Login';
 import { Admin } from './pages/Admin';
 
-const Home = () => <h1>Welcome to the App</h1>;
+const Home = () => (
+  <div className="container">
+    <h1>Welcome to the App</h1>
+  </div>
+);
 
 // We extract the routes into a separate component so we can use `useLocation`
 const AnimatedRoutes = () => {

@@ -3,12 +3,12 @@ import { posts } from '../lib/posts';
 
 export const BlogIndex = () => {
   return (
-    <div>
-      <h1>Blog Posts</h1>
-      <ul>
+    <div className="container">
+      <h1>Latest Posts</h1>
+      <ul style={{ padding: 0 }}>
         {posts.map((post) => (
-          <li key={post.id} style={{ margin: '1rem 0' }}>
-            <Link to={`/blog/${post.slug}`}>
+          <li key={post.id} className="post-card">
+            <Link to={`/blog/${post.slug}`} style={{ textDecoration: 'none' }}>
               <h3>{post.title}</h3>
             </Link>
           </li>

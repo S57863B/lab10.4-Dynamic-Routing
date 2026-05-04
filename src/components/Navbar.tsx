@@ -5,18 +5,22 @@ export const Navbar = () => {
   const { isAuthenticated, logout } = useAuth();
 
   return (
-    <nav style={{ padding: '1rem', borderBottom: '1px solid #ccc', display: 'flex', gap: '1rem' }}>
-      <Link to="/">Home</Link>
+    <nav className="navbar">
+      <Link to="/" style={{ fontWeight: 'bold', fontSize: '1.2rem', color: 'var(--text-main)' }}>
+        MyBlog
+      </Link>
       <Link to="/blog">Blog</Link>
       
-      {isAuthenticated ? (
-        <>
-          <Link to="/admin">Admin</Link>
-          <button onClick={logout} style={{ marginLeft: 'auto' }}>Log Out</button>
-        </>
-      ) : (
-        <Link to="/login" style={{ marginLeft: 'auto' }}>Log In</Link>
-      )}
+      <div className="nav-right">
+        {isAuthenticated ? (
+          <>
+            <Link to="/admin">Admin</Link>
+            <button onClick={logout}>Log Out</button>
+          </>
+        ) : (
+          <Link to="/login">Log In</Link>
+        )}
+      </div>
     </nav>
   );
 };

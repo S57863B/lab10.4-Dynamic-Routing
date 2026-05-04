@@ -3,23 +3,24 @@ import { posts } from '../lib/posts';
 
 export const BlogPost = () => {
   const { slug } = useParams<{ slug: string }>();
-  
   const post = posts.find((p) => p.slug === slug);
 
   if (!post) {
     return (
-      <div>
+      <div className="container">
         <h2>Post not found</h2>
-        <Link to="/blog">Back to blog</Link>
+        <Link to="/blog">← Back to blog</Link>
       </div>
     );
   }
 
   return (
-    <article>
-      <h1>{post.title}</h1>
-      <p style={{ lineHeight: '1.6' }}>{post.content}</p>
+    <div className="container">
+      <article className="article-content">
+        <h1>{post.title}</h1>
+        <p>{post.content}</p>
+      </article>
       <Link to="/blog">← Back to all posts</Link>
-    </article>
+    </div>
   );
 };
